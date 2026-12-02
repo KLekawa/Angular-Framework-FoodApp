@@ -5,6 +5,9 @@
     @if(loggedUser(); as user) {
       <span>Witaj, {{ user.name }}</span>
       <a [routerLink]="['/profile', user.id]">Profile</a>
+      @if(userService.ifAdmin()){
+        <a routerLink="/admin">Admin Panel</a>
+      }
       <button (click)="Logout()">Logout</button>
     } @else {
       <div class="auth">

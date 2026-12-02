@@ -4,9 +4,10 @@ import { RouterLink } from '@angular/router';
 import { OrderStatus } from '../../../models/order.model';
 import { OrderService } from '../../../services/order-service';
 import { form, FormField } from '@angular/forms/signals';
+import { OrderStatusPipe } from '../../../pipes/order-status-pipe';
 
 @Component({
-  imports: [RouterLink, DatePipe, DecimalPipe, FormField],
+  imports: [RouterLink, DatePipe, DecimalPipe, FormField, OrderStatusPipe],
   selector: 'app-order-list-admin',
   styleUrl: './order-list-admin.scss',
   templateUrl: './order-list-admin.html',

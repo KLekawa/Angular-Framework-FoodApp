@@ -2,10 +2,22 @@
   <div class="name"><a [routerLink]="['/restaurant', restaurant().id]">{{restaurant().name}}</a></div>
   <div class="description">{{restaurant().description}}</div>
   <div class="cuisine">Cuisine: {{restaurant().cuisine}}</div>
-  <div class="image"><img src={{restaurant().imageUrl}} alt=""/></div>
+  <div class="image">
+    <img 
+      [src]="restaurant().imageUrl" 
+      appImageFallback="/images/no-image.png"
+      alt="Restaurant"
+      />
+
+</div>
   <div class="rating">Rating: {{restaurant().rating}}/6</div>
-  <div class="rating">Minimum order value: {{restaurant().minimumOrderValue}} USD</div>
+  <div class="rating">Minimum order value: {{restaurant().minimumOrderValue | currency: 'USD':'symbol':'1.2-2'}}</div>
   <div class="delivery-time">Delivery time: {{restaurant().deliveryTimeMin}}-{{restaurant().deliveryTimeMax}} min</div>
-  <div class="delivery-cost">Delivery fee: {{restaurant().deliveryFee}} USD</div>
-  <div class="is-active">Status: @if(restaurant().isActive){Open} @else {Close}</div>
+  <div class="delivery-cost">Delivery fee: {{restaurant().deliveryFee | currency: 'USD':'symbol':'1.2-2'}}</div>
+  <div 
+    class="is-active" 
+    [ngClass]="{
+      'status-open': restaurant().isActive,
+      'status-closed': !restaurant().isActive
+    }"> Status: @if(restaurant().isActive){Open} @else {Close}</div>
 </section>

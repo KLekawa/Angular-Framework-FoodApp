@@ -13,7 +13,7 @@
       </div>
 
       <span class="order-status">
-        {{ OrderStatus[order.status] }}
+        {{ order.status | orderStatus }}
       </span>
     </div>
 
@@ -41,7 +41,7 @@
 
           <div class="info-row">
             <span>Order status</span>
-            <strong>{{ OrderStatus[order.status] }}</strong>
+            <strong>{{ order.status | orderStatus }}</strong>
           </div>
         </section>
 
@@ -57,11 +57,11 @@
                 </div>
 
                 <span class="product-unit-price">
-                  {{ item.price | number:'1.2-2' }} USD / item
+                  {{ item.price | currency:'USD':'symbol':'1.2-2' }} / item
                 </span>
 
                 <strong class="product-total">
-                  {{ item.price * item.quantity | number:'1.2-2' }} USD
+                  {{ item.price * item.quantity | currency:'USD':'symbol':'1.2-2' }}
                 </strong>
               </div>
             }
@@ -120,7 +120,7 @@
 
             <div class="current-status">
                 <span>Current status: </span>
-                <strong>{{ OrderStatus[order.status] }}</strong>
+                <strong>{{ order.status | orderStatus }}</strong>
             </div>
 
             <label class="status-label" for="order-status">
@@ -148,19 +148,19 @@
 
             <div class="summary-row">
             <span>Subtotal</span>
-            <strong>{{ order.subtotal | number:'1.2-2' }} USD</strong>
+            <strong>{{ order.subtotal | currency:'USD':'symbol':'1.2-2' }}</strong>
             </div>
 
             <div class="summary-row">
             <span>Delivery fee</span>
-            <strong>{{ order.deliveryFee | number:'1.2-2' }} USD</strong>
+            <strong>{{ order.deliveryFee | currency:'USD':'symbol':'1.2-2' }}</strong>
             </div>
 
             <div class="summary-divider"></div>
 
             <div class="summary-row summary-total">
             <span>Total</span>
-            <strong>{{ order.totalPrice | number:'1.2-2' }} USD</strong>
+            <strong>{{ order.totalPrice | currency:'USD':'symbol':'1.2-2' }}</strong>
             </div>
 
             <a class="back-btn" routerLink="/admin/order-list">

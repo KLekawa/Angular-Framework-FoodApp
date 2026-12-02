@@ -2,7 +2,7 @@
 @if(cart(); as cart){
     @if (restaurantLoading() || menuLoading()) {
         <h3>Loading cart...</h3>
-    } @else if (restaunratError() || menuLoading()) {
+    } @else if (restaunratError() || menuError()) {
         <p class="error">Failed to load cart data</p>
     } @else {
     <h3>From the {{ restaurantName() }}</h3>
@@ -12,7 +12,7 @@
         @if(menuService.FindProduct(item.productId); as product){
                 <div class="cart-item">
                     <span class="item-name">{{product.name}}</span>
-                    <span class="item-price">{{product.price | number:'1.2-2'}} USD</span>
+                    <span class="item-price">{{product.price | currency: 'USD':'symbol':'1.2-2'}}</span>
 
                     <div class="item-quantity">
                     <button type="button" (click)="DecreaseQuantity(item.productId)">−</button>
@@ -20,7 +20,7 @@
                     <button type="button" (click)="IncreaseQuantity(item.productId)">+</button>
                     </div>
 
-                    <span class="item-total">{{product.price * item.quantity | number:'1.2-2' }} USD</span>
+                    <span class="item-total">{{product.price * item.quantity | currency: 'USD':'symbol':'1.2-2'}}</span>
 
                     <button type="button" class="item-remove" (click)="cartService.RemoveFromCart(item.productId)">✕</button>
                 </div>
@@ -35,7 +35,7 @@
             <div class="summary">
                 <div class="summary-row">
                     <span>Order subtotal</span>
-                    <span>{{cartService.GetTotalPrice() | number:'1.2-2' }} USD</span>
+                    <span>{{cartService.GetTotalPrice() | currency: 'USD':'symbol':'1.2-2'}}</span>
                 </div>
 
                @if (restaurantLoading()) {
@@ -46,7 +46,7 @@
 
                     <div class="summary-row">
                         <span>Delivery fee</span>
-                        <span>{{ restaurantDeliveryFee() | number:'1.2-2' }} USD</span>
+                        <span>{{ restaurantDeliveryFee() | currency: 'USD':'symbol':'1.2-2'}}</span>
                     </div>
 
                     <div class="summary-divider"></div>
@@ -54,7 +54,7 @@
                     <div class="summary-row summary-total">
                         <span>Total to pay</span>
                         <span>
-                        {{ cartService.GetTotalPrice() + restaurantDeliveryFee()! | number:'1.2-2' }} USD
+                        {{ cartService.GetTotalPrice() + restaurantDeliveryFee()! | currency: 'USD':'symbol':'1.2-2'}}
                         </span>
                     </div>
 

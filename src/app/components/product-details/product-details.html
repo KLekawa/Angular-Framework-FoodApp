@@ -5,8 +5,12 @@
 } @else if(product(); as product){
     <h2>{{product.name}}</h2>
     <h3>{{product.description}}</h3>
-    <p>Cena: {{product.price}} USD</p>
-    <img [src]="product.imageUrl"/>
+    <p>Cena: {{product.price | currency: 'USD':'symbol':'1.2-2'}}</p>
+    <img 
+        [src]="product.imageUrl"
+        appImageFallback="/images/no-image.png"
+        alt="Product"
+    />
     <p>Status: @if(product.available){Available} @else{Not available} </p>
      <button class="add-to-cart" (click)="AddToCart(product.id)">Dodaj do koszyka!</button>
 } @else {

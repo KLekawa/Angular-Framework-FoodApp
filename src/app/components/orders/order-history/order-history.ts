@@ -3,9 +3,10 @@ import { OrderService } from '../../../services/order-service';
 import { RouterLink } from '@angular/router';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { OrderStatus } from '../../../models/order.model';
+import { OrderStatusPipe } from '../../../pipes/order-status-pipe';
 
 @Component({
-  imports: [RouterLink, DatePipe, DecimalPipe],
+  imports: [RouterLink, DatePipe, DecimalPipe, OrderStatusPipe],
   selector: 'app-order-history',
   styleUrl: './order-history.scss',
   templateUrl: './order-history.html',

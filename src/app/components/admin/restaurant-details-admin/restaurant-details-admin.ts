@@ -1,9 +1,10 @@
 import { Component, inject, input } from '@angular/core';
 import { RestaurantsService } from '../../../services/restaurants-service';
 import { RouterLink } from '@angular/router';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, CurrencyPipe],
   selector: 'app-restaurant-details-admin',
   styleUrl: './restaurant-details-admin.scss',
   templateUrl: './restaurant-details-admin.html',

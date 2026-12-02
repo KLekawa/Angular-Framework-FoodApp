@@ -1,9 +1,11 @@
 import { Component, inject, input } from '@angular/core';
 import { RestaurantsService } from '../../services/restaurants-service';
 import { RouterLink } from '@angular/router';
+import { CurrencyPipe } from '@angular/common';
+import { ImageFallback } from '../../directives/image-fallback';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, CurrencyPipe, ImageFallback],
   selector: 'app-restaurant-details',
   styleUrl: './restaurant-details.scss',
   templateUrl: './restaurant-details.html',

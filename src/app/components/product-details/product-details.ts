@@ -1,9 +1,11 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { MenuService } from '../../services/menu-service';
 import { CartService } from '../../services/cart-service';
+import { CurrencyPipe } from '@angular/common';
+import { ImageFallback } from '../../directives/image-fallback';
 
 @Component({
-  imports: [],
+  imports: [CurrencyPipe, ImageFallback],
   selector: 'app-product-details',
   styleUrl: './product-details.scss',
   templateUrl: './product-details.html',

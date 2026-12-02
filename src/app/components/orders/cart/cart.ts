@@ -1,13 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CartService } from '../../../services/cart-service';
 import { MenuService } from '../../../services/menu-service';
-import { DecimalPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { RestaurantsService } from '../../../services/restaurants-service';
 import { RouterLink } from '@angular/router';
 
 
 @Component({
-  imports: [DecimalPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink],
   selector: 'app-cart',
   styleUrl: './cart.scss',
   templateUrl: './cart.html',

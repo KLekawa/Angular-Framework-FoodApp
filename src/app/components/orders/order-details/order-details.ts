@@ -1,11 +1,12 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { OrderService } from '../../../services/order-service';
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { OrderStatus } from '../../../models/order.model';
+import { OrderStatusPipe } from '../../../pipes/order-status-pipe';
 
 @Component({
-  imports: [DatePipe, DecimalPipe, RouterLink],
+  imports: [DatePipe, RouterLink, OrderStatusPipe, CurrencyPipe],
   selector: 'app-order-details',
   styleUrl: './order-details.scss',
   templateUrl: './order-details.html',

@@ -1,12 +1,13 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
+import { Component, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OrderStatus } from '../../../models/order.model';
 import { OrderService } from '../../../services/order-service';
 import { form, FormField } from '@angular/forms/signals';
+import { OrderStatusPipe } from '../../../pipes/order-status-pipe';
 
 @Component({
-  imports: [DatePipe, DecimalPipe, RouterLink, FormField],
+  imports: [DatePipe, RouterLink, FormField, OrderStatusPipe, CurrencyPipe],
   selector: 'app-order-details-admin',
   styleUrl: './order-details-admin.scss',
   templateUrl: './order-details-admin.html',
