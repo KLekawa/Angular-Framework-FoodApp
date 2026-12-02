@@ -3,6 +3,7 @@ import { Restaurant } from '../../../models/restaurant.model';
 import { form, max, min, minLength, required, validate, FormField } from '@angular/forms/signals';
 import { RestaurantsService } from '../../../services/restaurants-service';
 import { Router } from '@angular/router';
+import { OrderService } from '../../../services/order-service';
 
 
 type RestaurantFormData = Omit<Restaurant, 'id' | 'rating' | 'imageUrl'> & {imageUrl: string};
@@ -49,16 +50,31 @@ export class RestaurantForm {
         id: newId,
         rating: null
       }
-      this.restaurantsService.Add(newRestaurant);
-      this.router.navigate(['/admin/restaurant', newId]);
+      this.restaurantsService.Add(newRestaurant)
+        .subscribe({
+          next: (orderResponse) => {
+            this.restaurantsService.Reload();
+            this.restaurantsService.ReloadDetails();
+            this.router.navigate(['/admin/restaurant', newId]);
+          },
+          error: (err) => console.error("Failed to add restaurant: ", err)
+        });
+
     } else if(this.mode() === 'edit'){
         let newRestaurant: Restaurant ={
         ...this.restaurant(),
         id: Number(this.id()),
         rating: null
       }
-      this.restaurantsService.EditRestaurant(newRestaurant);
-      this.router.navigate(['/admin/restaurant', this.id()]);
+      this.restaurantsService.EditRestaurant(newRestaurant).
+        subscribe({
+          next: (orderResponse) =>{
+            this.restaurantsService.Reload();
+            this.restaurantsService.ReloadDetails();
+            this.router.navigate(['/admin/restaurant', this.id()]);
+          },
+          error: (err) => console.error("Failed to edit restaurant: ", err)
+        });
     }
   }
 

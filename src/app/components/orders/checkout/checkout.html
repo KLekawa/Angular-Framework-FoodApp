@@ -69,5 +69,8 @@
 } @else if (menuError() || restaurantError()) {
   <p class="error">Failed to load order data. Please try again.</p>
 } @else {
-  <button (click)="Checkout()">Checkout</button>
+    @if(orderError(); as message){
+        <p class="error">{{message}}</p>    
+    } 
+        <button (click)="Checkout()">Checkout</button>
 }

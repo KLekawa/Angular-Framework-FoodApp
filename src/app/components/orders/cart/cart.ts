@@ -18,6 +18,8 @@ export class Cart {
   private restaurantService = inject(RestaurantsService);
   restaurantLoading = this.restaurantService.detailsLoading;
   restaunratError = this.restaurantService.detailsError;
+  menuLoading = this.menuService.loading;
+  menuError = this.menuService.error;
 
   restaurantDeliveryFee = computed (() =>{
     return this.restaurantService.selectedRestaurant()?.deliveryFee;

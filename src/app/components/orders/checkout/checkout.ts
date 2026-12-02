@@ -24,6 +24,8 @@ export class Checkout {
   private menuService = inject(MenuService);
   private router = inject(Router);
 
+  orderError = signal<string | null>(null);
+
   menuLoading = this.menuService.loading;
   menuError = this.menuService.error;
 
@@ -95,7 +97,9 @@ export class Checkout {
   });
 
   Checkout(){
-      this.submitted.set(true);
+    this.orderError.set(null);
+
+    this.submitted.set(true);
     if(this.form().invalid()){
       console.log('Formularz niepoprawny: ', this.form().errorSummary());
       return;
@@ -162,7 +166,11 @@ export class Checkout {
           this.cartService.ClearCart();
           this.router.navigate(['/order-details/', orderResponse.id]);
         },
-        error: (err) => console.error("Failed to create order: ", err)
+        error: (err) =>{
+          console.error("Failed to create order: ", err);
+          this.orderError.set('The order could not be placed. Please try again.');
+        }
+        
       });
 
   }

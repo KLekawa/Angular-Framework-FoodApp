@@ -1,8 +1,8 @@
 <h2>Cart</h2>
 @if(cart(); as cart){
-    @if (restaurantLoading()) {
+    @if (restaurantLoading() || menuLoading()) {
         <h3>Loading restaurant...</h3>
-    } @else if (restaunratError(); as errorMessage) {
+    } @else if (restaunratError() || menuLoading(); as errorMessage) {
         <p class="error">{{ errorMessage }}</p>
     } @else {
         <h3>From the {{ restaurantName() }}</h3>
