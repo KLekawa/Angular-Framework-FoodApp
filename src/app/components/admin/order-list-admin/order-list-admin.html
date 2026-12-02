@@ -8,13 +8,13 @@
     <label>Status: 
       <select  [formField]='form.orderStatus' >
         <option value="All">All</option>
-        <option value="New">New</option>
-        <option value="Accepted">Accepted</option>
-        <option value="InPreparation">InPreparation</option>
-        <option value="Ready">Ready</option>
-        <option value="InDelivery">InDeliver</option>
-        <option value="Delivered">Delivered</option>
-        <option value="Cancelled">Cancelled</option>
+        <option [value]="OrderStatus.New">New</option>
+        <option [value]="OrderStatus.Accepted">Accepted</option>
+        <option [value]="OrderStatus.InPreparation">InPreparation</option>
+        <option [value]="OrderStatus.Ready">Ready</option>
+        <option [value]="OrderStatus.InDelivery">InDeliver</option>
+        <option [value]="OrderStatus.Delivered">Delivered</option>
+        <option [value]="OrderStatus.Cancelled">Cancelled</option>
       </select>
     </label>
   </div>

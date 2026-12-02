@@ -1,12 +1,12 @@
 <h2>Cart</h2>
 @if(cart(); as cart){
     @if (restaurantLoading() || menuLoading()) {
-        <h3>Loading restaurant...</h3>
-    } @else if (restaunratError() || menuLoading(); as errorMessage) {
-        <p class="error">{{ errorMessage }}</p>
+        <h3>Loading cart...</h3>
+    } @else if (restaunratError() || menuLoading()) {
+        <p class="error">Failed to load cart data</p>
     } @else {
-        <h3>From the {{ restaurantName() }}</h3>
-    }
+    <h3>From the {{ restaurantName() }}</h3>
+    
     <div class="cart-items">
     @for (item of cart.items; track item.productId) {    
         @if(menuService.FindProduct(item.productId); as product){
@@ -65,6 +65,7 @@
                 }
             </div>
         </div>
+        }
 } @else {
     <h3>Cart is empty!</h3>
 }

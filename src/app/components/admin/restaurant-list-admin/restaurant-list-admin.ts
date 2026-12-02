@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RestaurantsService } from '../../../services/restaurants-service';
 import { RestaurantCardAdmin } from '../restaurant-card-admin/restaurant-card-admin';
 import { RouterLink } from '@angular/router';
@@ -15,6 +15,6 @@ export class RestaurantListAdmin {
   private loading = this.restaurantsService.isLoading;
   private error = this.restaurantsService.error;
 
-  private itemsFound = signal(this.restaurants().length);
+  private itemsFound = computed(() => this.restaurants().length);
 
 }
